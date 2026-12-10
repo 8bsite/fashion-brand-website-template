@@ -14,17 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.nav__sheet` `.nav__close`
-  - `section-script:collections`: `.nav__count` `.col__add` `.m-btn-2__label` `data-done`
-  - `section-script:contact`: `.ct__form` `.ct__status` `data-sent`
-  - `section-script:footer`: `.ft__news` `.ft__status` `data-sent`
-  - `scene-script:opening`: `.hero__panel` `.hero__ghost` `.about__lens` `.about__stack` `.about__card--front`
-  - `scene-script:deal`: `.col__looks` `.col__look`
-  - `scene-script:index`: `.idx__rows` `.idx__row` `.idx__preview` `.idx__shot`
-  - `scene-script:shutter`: `.arr__photo`
-  - `scene-script:stores`: `.ct__stores` `.ct__store`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Fearless` is 8, `Layers` is 6, `# Outre # Outre` is 15, `Colour` is 6, `Just landed` is 11, `Street` is 6, `Notebook` is 8, `Outre` is 5.
 - Every large word is sized from a --len custom property that holds its character count: the two title lines (8 for Fearless, 6 for Layers, set on both the title and its aria-hidden outline copy), the brand row (15), the giant word Colour (6), Just landed (11), Street Notebook (6 and 8) and the footer Outre (5). Update each when you change the words, or the type overflows or leaves gaps.
 - The first screen's title and the brand row each exist twice: the visible one and an aria-hidden copy that the lens clips to the portrait panel's moving shape. Edit both copies together and keep the classes hero__ghost and about__lens.
@@ -43,8 +33,8 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Delivery and returns link in the footer and Ask the cutting room link in the FAQ: now #faq and #contact; owner's target: your shipping and returns page, or keep.
 - Send message button in the contact form and Sign up button in the newsletter form: now no submission; a script shows a thank-you line; owner's target: your form service (Formspree, Netlify Forms) or your mailing list provider.
 - Instagram, TikTok and Pinterest links in the footer: now the networks' home pages; owner's target: your profile addresses.
-- The form in `#contact` (fields `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
-- The form in `#footer` (fields `email`) sends nothing; `section-script:footer` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
+- The form in `#footer` (fields `email`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name OUTRE (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (21, Unsplash: opening 4, collections 4, index 4, voice 1, arrivals 1, studio 1, notebook 6): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.
