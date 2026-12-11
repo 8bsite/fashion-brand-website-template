@@ -1,0 +1,4 @@
+/* scene:stores: from the HTML version's <style data-8b-part="scene:stores"> block */
+@layer template.scenes {
+[data-8b-live] #contact .ct__bar { transform-origin: 50% 0%; }
+}

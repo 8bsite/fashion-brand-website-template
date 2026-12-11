@@ -1,0 +1,4 @@
+/* scene:index: from the HTML version's <style data-8b-part="scene:index"> block */
+@layer template.scenes {
+[data-8b-live] #index .idx__preview { transition: translate .7s cubic-bezier(0.25, 1, 0.5, 1), rotate .7s cubic-bezier(0.25, 1, 0.5, 1); }
+}

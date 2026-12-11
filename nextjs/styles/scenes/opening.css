@@ -1,0 +1,25 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+@property --opening-u { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --opening-f { syntax: "<number>"; inherits: true; initial-value: 0; }
+@layer template.scenes {
+[data-8b-live] #opening { --opening-x: calc(var(--opening-swing) * min(var(--opening-u), 1) + (var(--opening-dx) - var(--opening-swing)) * max(var(--opening-u) - 1, 0)); --opening-y: calc(var(--opening-dy) * var(--opening-f)); --opening-r: calc(-7deg * var(--opening-f)); --opening-s: calc(1 + (var(--opening-scale) - 1) * var(--opening-f)); view-timeline: --opening-t block; view-timeline-inset: 0; animation-name: opening-swing, opening-fly; animation-timeline: --opening-t; animation-range: contain 0% contain 78.125%; animation-timing-function: linear(0, 0.0024, 0.0096, 0.0215, 0.0381, 0.059, 0.0843, 0.1135, 0.1464, 0.1828, 0.2222, 0.2643, 0.3087, 0.3549, 0.4025, 0.451, 0.5, 0.549, 0.5975, 0.6451, 0.6913, 0.7357, 0.7778, 0.8172, 0.8536, 0.8865, 0.9157, 0.941, 0.9619, 0.9785, 0.9904, 0.9976, 1), linear(0, 0.002, 0.0078, 0.0176, 0.0313, 0.0488, 0.0703, 0.0957, 0.125, 0.1582, 0.1953, 0.2363, 0.2813, 0.3301, 0.3828, 0.4395, 0.5, 0.5605, 0.6172, 0.6699, 0.7188, 0.7637, 0.8047, 0.8418, 0.875, 0.9043, 0.9297, 0.9512, 0.9688, 0.9824, 0.9922, 0.998, 1); animation-fill-mode: both; }
+[data-8b-live] #opening .hero__panel { translate: var(--opening-x) var(--opening-y); rotate: var(--opening-r); scale: var(--opening-s); will-change: translate, rotate, scale; }
+[data-8b-live] #opening :is(.hero__ghost, .about__lens) { --opening-ca: calc(var(--opening-hw) * cos(var(--opening-r)) * var(--opening-s)); --opening-sa: calc(var(--opening-hw) * sin(var(--opening-r)) * var(--opening-s)); --opening-cb: calc(var(--opening-hh) * cos(var(--opening-r)) * var(--opening-s)); --opening-sb: calc(var(--opening-hh) * sin(var(--opening-r)) * var(--opening-s)); --opening-px: calc(var(--opening-ox) + var(--opening-x)); --opening-py: calc(var(--opening-oy) + var(--opening-y)); clip-path: polygon(calc(var(--opening-px) - var(--opening-ca) + var(--opening-sb)) calc(var(--opening-py) - var(--opening-sa) - var(--opening-cb)), calc(var(--opening-px) + var(--opening-ca) + var(--opening-sb)) calc(var(--opening-py) + var(--opening-sa) - var(--opening-cb)), calc(var(--opening-px) + var(--opening-ca) - var(--opening-sb)) calc(var(--opening-py) + var(--opening-sa) + var(--opening-cb)), calc(var(--opening-px) - var(--opening-ca) - var(--opening-sb)) calc(var(--opening-py) - var(--opening-sa) + var(--opening-cb))); }
+[data-8b-live] #opening .hero__shade { animation-name: opening-shade; animation-timeline: --opening-t; animation-range: contain calc(35.156% + .00025%) contain calc(66.406% + .00025%); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #opening .hero__line { animation-timeline: --opening-t; animation-range: contain 0% contain calc(42.968% + .00075%); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); animation-fill-mode: both; will-change: translate; }
+[data-8b-live] #opening .hero__line[data-line="1"] { animation-name: opening-line-1; }
+[data-8b-live] #opening .hero__line[data-line="2"] { animation-name: opening-line-2; }
+[data-8b-live] #opening .about__track { animation-name: opening-track; animation-timeline: --opening-t; animation-range: contain 0% contain 78.125%; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #opening .about__card { animation-timeline: --opening-t; animation-range: contain 46.875% contain 78.125%; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
+[data-8b-live] #opening .about__card--back { animation-name: opening-card-back; }
+[data-8b-live] #opening .about__card--front { animation-name: opening-card-front; }
+[data-8b-live] #opening .about__statement .w { --opening-at: calc(.28 + var(--i) * .7 / max(var(--n) - 1, 1)); animation-name: motion-fill; animation-timeline: --opening-t; animation-range: contain calc(100% * var(--opening-at) / 1.28) contain calc(100% * (var(--opening-at) + .3) / 1.28); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes opening-swing { 0% { --opening-u: 0; } 50% { --opening-u: 1; } 100% { --opening-u: 2; } }
+@keyframes opening-fly { from { --opening-f: 0; } to { --opening-f: 1; } }
+@keyframes opening-shade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes opening-line-1 { from { translate: 0 0; } to { translate: -46% 0; } }
+@keyframes opening-line-2 { from { translate: 0 0; } to { translate: 52% 0; } }
+@keyframes opening-track { from { translate: 16% 0; } to { translate: 0 0; } }
+@keyframes opening-card-back { from { rotate: 4deg; translate: -1% 6%; } }
+@keyframes opening-card-front { from { rotate: 1deg; translate: 0 0; } }
+}

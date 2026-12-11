@@ -1,0 +1,19 @@
+/* section:voice: from the HTML version's <style data-8b-part="section:voice"> block */
+@layer template.sections {
+#voice { position: relative; padding: 110px var(--space-1) 120px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; background: linear-gradient(90deg, var(--color-6), var(--color-1) 60%); }
+#voice .voice__media { position: relative; justify-self: end; width: min(100%, 440px); }
+#voice .voice__photo { aspect-ratio: 1; box-shadow: none; }
+#voice .voice__burst { position: absolute; right: -26px; top: -26px; width: 64px; height: 64px; color: var(--color-3); }
+#voice .voice__quote { display: grid; gap: 22px; max-width: 560px; }
+#voice .voice__quote .m-text-7 { font-size: clamp(24px, 2.4vw, 34px); --fill-from: var(--color-3); }
+#voice .voice__who { color: var(--color-4); }
+@media (prefers-reduced-motion: no-preference) {
+  #voice .voice__burst { animation: voice-spin 16s linear infinite; }
+  #voice .voice__burst[data-playing="false"] { animation-play-state: paused; }
+}
+@keyframes voice-spin { to { rotate: 360deg; } }
+@media (max-width: 760px) {
+  #voice { grid-template-columns: 1fr; padding-block: 80px 90px; background: var(--color-1); }
+  #voice .voice__media { justify-self: start; width: 78%; }
+}
+}

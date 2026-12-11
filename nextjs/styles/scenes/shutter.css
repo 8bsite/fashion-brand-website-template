@@ -1,0 +1,32 @@
+/* scene:shutter: from the HTML version's <style data-8b-part="scene:shutter"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #arrivals .arr__photo > img { visibility: hidden; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #arrivals { timeline-scope: --arrivals-t1; }
+[data-8b-live] #arrivals .arr__photo { view-timeline: --arrivals-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #arrivals .arr__photo > div:is(:nth-child(2), :nth-child(3), :nth-child(4)), [data-8b-live] #arrivals .arr__title { animation-timeline: --arrivals-t1; animation-fill-mode: both; transform: none; }
+[data-8b-live] #arrivals .arr__photo > div:nth-child(2) { animation-name: arrivals-figure-arr-photo-div-arr-strip-translate; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-live] #arrivals .arr__title { animation-name: arrivals-h2-arr-title-translate, arrivals-h2-arr-title-color; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+[data-8b-live] #arrivals .arr__photo > div:nth-child(3) { animation-name: arrivals-figure-arr-photo-div-arr-strip-translate-2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-live] #arrivals .arr__photo > div:nth-child(4) { animation-name: arrivals-figure-arr-photo-div-arr-strip-translate; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+@keyframes arrivals-figure-arr-photo-div-arr-strip-translate { 0% { translate: 0px 24%; } 100% { translate: 0px 0px; } }
+@keyframes arrivals-h2-arr-title-translate { 0% { translate: 12% 0px; } 100% { translate: 0px 0px; } }
+@keyframes arrivals-h2-arr-title-color { from { color: transparent; } to { color: var(--color-1); } }
+@keyframes arrivals-figure-arr-photo-div-arr-strip-translate-2 { 0% { translate: 0px -24%; } 100% { translate: 0px 0px; } }
+@media (min-width: 761px) {
+  [data-8b-live] #arrivals .arr__photo > div:nth-child(2), [data-8b-live] #arrivals .arr__title { animation-range: cover 8vh cover calc(40.3226% - 0.0645vh); }
+  [data-8b-live] #arrivals .arr__photo > div:nth-child(3) { animation-range: cover calc(2.4194% + 7.5161vh) cover calc(42.7419% - 0.5484vh); }
+  [data-8b-live] #arrivals .arr__photo > div:nth-child(4) { animation-range: cover calc(4.8387% + 7.0323vh) cover calc(45.1613% - 1.0323vh); }
+  [data-8b-live] #arrivals .arr__photo > div:is(:nth-child(5), :nth-child(6)) { animation-timeline: --arrivals-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+  [data-8b-live] #arrivals .arr__photo > div:nth-child(5) { animation-name: arrivals-figure-arr-photo-div-arr-strip-translate-2; animation-range: cover calc(7.2581% + 6.5484vh) cover calc(47.5806% - 1.5161vh); }
+  [data-8b-live] #arrivals .arr__photo > div:nth-child(6) { animation-name: arrivals-figure-arr-photo-div-arr-strip-translate; animation-range: cover calc(9.6774% + 6.0645vh) cover calc(50% - 2vh); }
+}
+@media (max-width: 760px) {
+  [data-8b-live] #arrivals .arr__photo > div:nth-child(2), [data-8b-live] #arrivals .arr__title { animation-range: cover 8vh cover calc(44.6429% - 0.9286vh); }
+  [data-8b-live] #arrivals .arr__photo > div:nth-child(3) { animation-range: cover calc(2.6786% + 7.4643vh) cover calc(47.3214% - 1.4643vh); }
+  [data-8b-live] #arrivals .arr__photo > div:nth-child(4) { animation-range: cover calc(5.3571% + 6.9286vh) cover calc(50% - 2vh); }
+}
+}

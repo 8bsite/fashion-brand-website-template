@@ -1,0 +1,23 @@
+/* scene:bands: from the HTML version's <style data-8b-part="scene:bands"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #palette .pal__band { position: sticky; top: 0; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #palette { timeline-scope: --palette-t1, --palette-t2, --palette-t3, --palette-t4; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(-n+4) { animation-name: palette-li-pal-band-scale; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(-n+4), [data-8b-live] #palette .pal__bands > li:nth-of-type(-n+4) > .pal__name { animation-range: cover 0% cover 100vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(2) { view-timeline: --palette-t1 block; view-timeline-inset: 0; animation-timeline: --palette-t2; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(3) { view-timeline: --palette-t2 block; view-timeline-inset: 0; animation-timeline: --palette-t3; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(4) { view-timeline: --palette-t3 block; view-timeline-inset: 0; animation-timeline: --palette-t4; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(5) { view-timeline: --palette-t4 block; view-timeline-inset: 0; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(1) { animation-timeline: --palette-t1; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(-n+4) > .pal__name { animation-name: palette-h3-pal-name-translate; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(1) > .pal__name { animation-timeline: --palette-t1; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(2) > .pal__name { animation-timeline: --palette-t2; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(3) > .pal__name { animation-timeline: --palette-t3; }
+[data-8b-live] #palette .pal__bands > li:nth-of-type(4) > .pal__name { animation-timeline: --palette-t4; }
+@keyframes palette-li-pal-band-scale { 0% { scale: 1; } 100% { scale: 0.88; } }
+@keyframes palette-h3-pal-name-translate { 0% { translate: 0px 0px; } 100% { translate: 0px -70%; } }
+}

@@ -1,0 +1,11 @@
+/* scene:notebook: from the HTML version's <style data-8b-part="scene:notebook"> block */
+@layer template.scenes {
+[data-8b-live] #notebook { view-timeline: --notebook-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #notebook .nb__shots > li, [data-8b-live] #notebook .nb__title { animation-timeline: --notebook-t1; animation-range: cover 15vh cover 50%; animation-fill-mode: both; }
+[data-8b-live] #notebook .nb__shots > li { animation-name: notebook-shot-depth, notebook-li-nb-shot-scale, notebook-li-nb-shot-rotate; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
+[data-8b-live] #notebook .nb__title { animation-name: notebook-h2-nb-title-fontweight; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+@keyframes notebook-shot-depth { from { translate: 0 calc(var(--notebook-depth) * min(300px, 34vh)); } }
+@keyframes notebook-li-nb-shot-scale { 0% { scale: var(--notebook-li-nb-shot-scale-from, 1.04); } 100% { scale: 1; } }
+@keyframes notebook-li-nb-shot-rotate { 0% { rotate: var(--notebook-li-nb-shot-rotate-from, -16.8deg); } 100% { rotate: 0deg; } }
+@keyframes notebook-h2-nb-title-fontweight { 0% { font-weight: 400; } 100% { font-weight: 900; } }
+}

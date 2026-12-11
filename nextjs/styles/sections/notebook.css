@@ -1,0 +1,23 @@
+/* section:notebook: from the HTML version's <style data-8b-part="section:notebook"> block */
+@layer template.sections {
+#notebook { position: relative; min-height: 118svh; padding: 140px var(--space-1); display: grid; place-content: center; justify-items: center; gap: 28px; overflow-x: clip; }
+#notebook .nb__title { position: relative; z-index: 2; text-align: center; }
+#notebook .nb__line { display: block; white-space: nowrap; font-size: min(150px, calc(56vw / (var(--len) * .64))); line-height: .9; }
+#notebook .nb__note { position: relative; z-index: 2; max-width: 340px; text-align: center; }
+#notebook .nb__shots { position: absolute; inset: 0; pointer-events: none; }
+#notebook .nb__shot { position: absolute; width: clamp(140px, 16vw, 236px); }
+#notebook .nb__shot .m-photo { aspect-ratio: 1; box-shadow: none; }
+#notebook .nb__shot:nth-child(6n+1) { left: 9%; top: 12%; }
+#notebook .nb__shot:nth-child(6n+2) { right: 7%; top: 8%; width: clamp(120px, 13vw, 196px); }
+#notebook .nb__shot:nth-child(6n+3) { left: 3%; top: 56%; width: clamp(110px, 12vw, 180px); }
+#notebook .nb__shot:nth-child(6n+4) { right: 14%; top: 62%; }
+#notebook .nb__shot:nth-child(6n+5) { left: 25%; bottom: 2%; width: clamp(100px, 10vw, 150px); }
+#notebook .nb__shot:nth-child(6n+6) { right: 31%; top: 2%; width: clamp(100px, 10vw, 150px); }
+@media (max-width: 760px) {
+  #notebook { min-height: 0; padding-block: 90px 100px; place-content: start stretch; }
+  #notebook .nb__line { font-size: calc(90vw / (var(--len) * .64)); }
+  #notebook .nb__shots { position: relative; inset: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; width: 100%; }
+  #notebook .nb__shot:nth-child(n) { position: relative; inset: auto; width: auto; }
+  #notebook .nb__shot:nth-child(3n+2) { translate: 0 22px; }
+}
+}

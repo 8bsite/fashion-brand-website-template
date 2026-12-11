@@ -1,0 +1,24 @@
+/* section:arrivals: from the HTML version's <style data-8b-part="section:arrivals"> block */
+@layer template.sections {
+#arrivals { position: relative; padding: 40px 0 120px; overflow-x: clip; }
+#arrivals .arr__stage { position: relative; }
+#arrivals .arr__photo { position: relative; height: min(88svh, 62vw); min-height: 420px; overflow: hidden; background: var(--color-10); }
+#arrivals .arr__photo > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+#arrivals .arr__strip { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+#arrivals .arr__strip img { position: absolute; top: 0; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+#arrivals .arr__shop { position: absolute; z-index: 4; left: 50%; top: 40%; width: 92px; height: 92px; translate: -50% -50%; background: var(--color-1); }
+#arrivals .arr__shop svg { width: 28px; height: 28px; }
+#arrivals .arr__photo::after { content: ""; position: absolute; inset: 40% 0 0 0; z-index: 2; background: linear-gradient(180deg, color-mix(in srgb, var(--color-2) 0%, transparent), color-mix(in srgb, var(--color-2) 78%, transparent) 78%); pointer-events: none; }
+#arrivals .arr__strip { z-index: 1; }
+#arrivals .arr__title { position: absolute; z-index: 3; left: var(--space-1); right: var(--space-1); bottom: .08em; display: block; white-space: nowrap; color: var(--color-1); font-size: calc((100vw - var(--space-1) * 2) / (var(--len) * .66)); -webkit-text-stroke: 2px var(--color-1); pointer-events: none; }
+#arrivals .arr__foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 36px var(--space-1) 0; }
+#arrivals .arr__foot .m-text-5 { max-width: 360px; }
+@media (max-width: 760px) {
+  #arrivals { padding-bottom: 90px; }
+  #arrivals .arr__photo { height: 72svh; min-height: 380px; }
+  #arrivals .arr__photo > img, #arrivals .arr__strip img { object-position: 38% 30%; }
+  #arrivals .arr__shop { width: 76px; height: 76px; }
+  #arrivals .arr__title { -webkit-text-stroke-width: 1.5px; }
+  #arrivals .arr__foot { flex-direction: column; align-items: start; }
+}
+}

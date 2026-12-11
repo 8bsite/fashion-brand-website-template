@@ -1,0 +1,22 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--color-1); border-bottom: 1px solid var(--color-5); transition: transform .45s cubic-bezier(.6, 0, .2, 1); }
+#nav.is-hidden { transform: translateY(-100%); }
+#nav .nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+#nav .nav__logo { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-family: var(--font-1); font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+#nav .nav__logo svg { width: 30px; height: 22px; }
+#nav .nav__links { display: flex; gap: 34px; }
+#nav .nav__tools { display: flex; gap: 8px; justify-self: end; align-items: center; }
+#nav .nav__count { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-2); background: var(--color-2); color: var(--color-1); font-size: 10px; font-weight: 600; line-height: 18px; text-align: center; }
+#nav .nav__menu { display: none; }
+#nav .nav__sheet { position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column; justify-content: space-between; padding: 88px var(--space-1) 32px; background: var(--color-2); color: var(--color-1); }
+#nav .nav__sheet.is-open { display: flex; }
+#nav .nav__sheet ul { display: grid; gap: 14px; }
+#nav .nav__sheet .m-link-2 { font-size: 13vw; }
+#nav .nav__close { position: absolute; top: 14px; right: var(--space-1); }
+@media (max-width: 760px) {
+  #nav .nav__bar { height: 64px; grid-template-columns: 1fr auto; }
+  #nav .nav__bar > nav { display: none; }
+  #nav .nav__menu { display: inline-grid; }
+}
+}
